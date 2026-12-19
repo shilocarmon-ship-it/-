@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Household": {
+      "title": "Household",
+      "description": "Shared monthly household budget and incomes for Hila and Shilo.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "memberUids": { "type": "array", "description": "Up to 5 verified member UIDs" },
+        "partnerEmail": { "type": "string", "maxLength": 160 },
+        "hilaName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "shiloName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "hilaIncome": { "type": "number" },
+        "shiloIncome": { "type": "number" },
+        "monthlyBudget": { "type": "number" },
+        "currency": { "type": "string", "enum": ["ILS"] },
+        "splitMode": { "type": "string", "enum": ["proportional", "equal"] },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "memberUids",
+        "partnerEmail",
+        "hilaName",
+        "shiloName",
+        "hilaIncome",
+        "shiloIncome",
+        "monthlyBudget",
+        "currency",
+        "splitMode",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Single household expense row, either manual or synced from Apple Pay.",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "month": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "merchant": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["groceries", "dining", "transport", "bills", "housing", "shopping", "health", "leisure", "subscriptions", "other"]
+        },
+        "amount": { "type": "number" },
+        "paidBy": { "type": "string", "enum": ["hila", "shilo", "shared"] },
+        "paymentMethod": { "type": "string", "enum": ["apple_pay", "credit_card", "bit", "transfer", "cash", "direct_debit"] },
+        "source": { "type": "string", "enum": ["manual", "apple_pay_shortcut", "hapoalim_sync", "import"] },
+        "cardLabel": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "externalRef": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "householdId",
+        "createdByUid",
+        "date",
+        "month",
+        "merchant",
+        "category",
+        "amount",
+        "paidBy",
+        "paymentMethod",
+        "source",
+        "cardLabel",
+        "notes",
+        "externalRef",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preference record linked to a Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "activeRole": { "type": "string", "enum": ["shilo", "hila"] },
+        "householdId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "activeRole", "householdId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Shared household settings, incomes, and membership."
+    },
+    "/households/{householdId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Monthly expense entries belonging to a household."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences and active household reference."
+    }
+  }
+}

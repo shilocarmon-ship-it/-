@@ -1,0 +1,6 @@
+{
+  "name": "תקציב הבית — הילה ושילה",
+  "description": "אפליקציה משותפת לניהול הוצאות והכנסות חודשיות עבור הילה ושילה עם סנכרון אוטומטי מ-Apple Pay באייפון.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
